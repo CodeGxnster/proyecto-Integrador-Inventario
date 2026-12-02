@@ -10,6 +10,8 @@ partial class FrmPrincipal
     private ToolStripMenuItem menuCatalogo = null!;
     private ToolStripMenuItem menuCategorias = null!;
     private ToolStripMenuItem menuProductos = null!;
+    private ToolStripMenuItem menuVentas = null!;
+    private ToolStripMenuItem menuClientes = null!;
     private ToolStripMenuItem menuArchivo = null!;
     private ToolStripMenuItem menuCerrarSesion = null!;
     private ToolStripSeparator menuSeparadorArchivo = null!;
@@ -45,6 +47,8 @@ partial class FrmPrincipal
         menuCatalogo = new ToolStripMenuItem();
         menuCategorias = new ToolStripMenuItem();
         menuProductos = new ToolStripMenuItem();
+        menuVentas = new ToolStripMenuItem();
+        menuClientes = new ToolStripMenuItem();
         menuArchivo = new ToolStripMenuItem();
         menuCerrarSesion = new ToolStripMenuItem();
         menuSeparadorArchivo = new ToolStripSeparator();
@@ -70,6 +74,7 @@ partial class FrmPrincipal
         menuPrincipal.Items.AddRange(new ToolStripItem[]
         {
             menuCatalogo,
+            menuVentas,
             menuArchivo,
             menuAyuda
         });
@@ -96,6 +101,19 @@ partial class FrmPrincipal
         menuProductos.Size = new Size(150, 22);
         menuProductos.Text = "Productos";
         menuProductos.Click += menuProductos_Click;
+
+        menuVentas.DropDownItems.AddRange(new ToolStripItem[]
+        {
+            menuClientes
+        });
+        menuVentas.Name = "menuVentas";
+        menuVentas.Size = new Size(55, 20);
+        menuVentas.Text = "Ventas";
+
+        menuClientes.Name = "menuClientes";
+        menuClientes.Size = new Size(150, 22);
+        menuClientes.Text = "Clientes";
+        menuClientes.Click += menuClientes_Click;
 
         menuArchivo.DropDownItems.AddRange(new ToolStripItem[]
         {

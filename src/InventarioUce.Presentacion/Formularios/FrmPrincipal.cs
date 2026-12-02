@@ -87,6 +87,11 @@ public partial class FrmPrincipal : Form
         AbrirFormulario<FrmProductos>();
     }
 
+    private void menuClientes_Click(object? sender, EventArgs e)
+    {
+        AbrirFormulario<FrmClientes>();
+    }
+
     private void AbrirFormulario<TFormulario>() where TFormulario : Form
     {
         try
