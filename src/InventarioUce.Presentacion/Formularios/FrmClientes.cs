@@ -16,6 +16,7 @@ public partial class FrmClientes : Form
     {
         _servicioClientes = servicioClientes;
         InitializeComponent();
+        TemaVisual.AplicarFormulario(this);
     }
 
     private async void FrmClientes_Shown(object? sender, EventArgs e)
@@ -61,13 +62,13 @@ public partial class FrmClientes : Form
 
             if (!cliente.IsActive)
             {
-                fila.DefaultCellStyle.BackColor = Color.FromArgb(235, 235, 235);
-                fila.DefaultCellStyle.ForeColor = Color.FromArgb(90, 90, 90);
+                fila.DefaultCellStyle.BackColor = TemaVisual.ColorFilaInactiva;
+                fila.DefaultCellStyle.ForeColor = TemaVisual.ColorTextoSecundario;
             }
             else
             {
-                fila.DefaultCellStyle.BackColor = Color.White;
-                fila.DefaultCellStyle.ForeColor = Color.Black;
+                fila.DefaultCellStyle.BackColor = TemaVisual.ColorTarjeta;
+                fila.DefaultCellStyle.ForeColor = TemaVisual.ColorTexto;
             }
         }
     }

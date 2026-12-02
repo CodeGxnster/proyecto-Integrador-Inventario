@@ -21,14 +21,13 @@ partial class FrmPrincipal
     private ToolStripMenuItem menuEstadoBaseDatos = null!;
     private ToolStripSeparator menuSeparadorAyuda = null!;
     private ToolStripMenuItem menuAcercaDe = null!;
+    private Panel panelNavegacion = null!;
+    private Panel panelContenido = null!;
     private StatusStrip estadoPrincipal = null!;
     private ToolStripStatusLabel lblAplicacion = null!;
     private ToolStripStatusLabel lblVersion = null!;
     private ToolStripStatusLabel lblEntorno = null!;
     private ToolStripStatusLabel lblUsuario = null!;
-    private Panel panelContenido = null!;
-    private Label lblTitulo = null!;
-    private Label lblSubtitulo = null!;
 
     protected override void Dispose(bool disposing)
     {
@@ -59,18 +58,16 @@ partial class FrmPrincipal
         menuEstadoBaseDatos = new ToolStripMenuItem();
         menuSeparadorAyuda = new ToolStripSeparator();
         menuAcercaDe = new ToolStripMenuItem();
+        panelNavegacion = new Panel();
+        panelContenido = new Panel();
         estadoPrincipal = new StatusStrip();
         lblAplicacion = new ToolStripStatusLabel();
         lblVersion = new ToolStripStatusLabel();
         lblEntorno = new ToolStripStatusLabel();
         lblUsuario = new ToolStripStatusLabel();
-        panelContenido = new Panel();
-        lblTitulo = new Label();
-        lblSubtitulo = new Label();
 
         menuPrincipal.SuspendLayout();
         estadoPrincipal.SuspendLayout();
-        panelContenido.SuspendLayout();
         SuspendLayout();
 
         menuPrincipal.Items.AddRange(new ToolStripItem[]
@@ -82,7 +79,8 @@ partial class FrmPrincipal
         });
         menuPrincipal.Location = new Point(0, 0);
         menuPrincipal.Name = "menuPrincipal";
-        menuPrincipal.Size = new Size(1000, 24);
+        menuPrincipal.Padding = new Padding(8, 2, 0, 2);
+        menuPrincipal.Size = new Size(1200, 28);
         menuPrincipal.TabIndex = 0;
 
         menuCatalogo.DropDownItems.AddRange(new ToolStripItem[]
@@ -91,7 +89,7 @@ partial class FrmPrincipal
             menuProductos
         });
         menuCatalogo.Name = "menuCatalogo";
-        menuCatalogo.Size = new Size(67, 20);
+        menuCatalogo.Size = new Size(67, 24);
         menuCatalogo.Text = "Catálogo";
 
         menuCategorias.Name = "menuCategorias";
@@ -110,7 +108,7 @@ partial class FrmPrincipal
             menuPedidos
         });
         menuVentas.Name = "menuVentas";
-        menuVentas.Size = new Size(55, 20);
+        menuVentas.Size = new Size(55, 24);
         menuVentas.Text = "Ventas";
 
         menuClientes.Name = "menuClientes";
@@ -130,7 +128,7 @@ partial class FrmPrincipal
             menuSalir
         });
         menuArchivo.Name = "menuArchivo";
-        menuArchivo.Size = new Size(60, 20);
+        menuArchivo.Size = new Size(60, 24);
         menuArchivo.Text = "&Archivo";
 
         menuCerrarSesion.Name = "menuCerrarSesion";
@@ -154,7 +152,7 @@ partial class FrmPrincipal
             menuAcercaDe
         });
         menuAyuda.Name = "menuAyuda";
-        menuAyuda.Size = new Size(53, 20);
+        menuAyuda.Size = new Size(53, 24);
         menuAyuda.Text = "A&yuda";
 
         menuEstadoBaseDatos.Name = "menuEstadoBaseDatos";
@@ -170,6 +168,19 @@ partial class FrmPrincipal
         menuAcercaDe.Text = "Acerca de";
         menuAcercaDe.Click += menuAcercaDe_Click;
 
+        panelNavegacion.Dock = DockStyle.Left;
+        panelNavegacion.Location = new Point(0, 28);
+        panelNavegacion.Name = "panelNavegacion";
+        panelNavegacion.Size = new Size(230, 708);
+        panelNavegacion.TabIndex = 1;
+
+        panelContenido.Dock = DockStyle.Fill;
+        panelContenido.Location = new Point(230, 28);
+        panelContenido.Name = "panelContenido";
+        panelContenido.Padding = new Padding(24);
+        panelContenido.Size = new Size(970, 708);
+        panelContenido.TabIndex = 2;
+
         estadoPrincipal.Items.AddRange(new ToolStripItem[]
         {
             lblAplicacion,
@@ -177,65 +188,38 @@ partial class FrmPrincipal
             lblEntorno,
             lblUsuario
         });
-        estadoPrincipal.Location = new Point(0, 628);
+        estadoPrincipal.Location = new Point(0, 736);
         estadoPrincipal.Name = "estadoPrincipal";
-        estadoPrincipal.Size = new Size(1000, 22);
-        estadoPrincipal.TabIndex = 1;
+        estadoPrincipal.Size = new Size(1200, 24);
+        estadoPrincipal.TabIndex = 3;
 
         lblAplicacion.Name = "lblAplicacion";
-        lblAplicacion.Size = new Size(100, 17);
+        lblAplicacion.Size = new Size(100, 19);
         lblAplicacion.Text = "Inventario UCE";
 
         lblVersion.Name = "lblVersion";
-        lblVersion.Size = new Size(100, 17);
+        lblVersion.Size = new Size(100, 19);
         lblVersion.Text = "Versión";
 
         lblEntorno.Name = "lblEntorno";
-        lblEntorno.Size = new Size(100, 17);
+        lblEntorno.Size = new Size(100, 19);
         lblEntorno.Text = "Entorno";
 
         lblUsuario.Name = "lblUsuario";
-        lblUsuario.Size = new Size(100, 17);
+        lblUsuario.Size = new Size(100, 19);
         lblUsuario.Spring = true;
         lblUsuario.Text = "Usuario: sin sesión";
         lblUsuario.TextAlign = ContentAlignment.MiddleRight;
 
-        panelContenido.Controls.Add(lblTitulo);
-        panelContenido.Controls.Add(lblSubtitulo);
-        panelContenido.Dock = DockStyle.Fill;
-        panelContenido.Location = new Point(0, 24);
-        panelContenido.Name = "panelContenido";
-        panelContenido.Size = new Size(1000, 604);
-        panelContenido.TabIndex = 2;
-
-        lblTitulo.Anchor = AnchorStyles.None;
-        lblTitulo.AutoSize = true;
-        lblTitulo.Font = new Font("Segoe UI", 24F, FontStyle.Bold);
-        lblTitulo.Location = new Point(280, 250);
-        lblTitulo.Name = "lblTitulo";
-        lblTitulo.Size = new Size(440, 45);
-        lblTitulo.TabIndex = 0;
-        lblTitulo.Text = "Sistema de gestión de inventario";
-        lblTitulo.TextAlign = ContentAlignment.MiddleCenter;
-
-        lblSubtitulo.Anchor = AnchorStyles.None;
-        lblSubtitulo.AutoSize = true;
-        lblSubtitulo.Font = new Font("Segoe UI", 11F);
-        lblSubtitulo.Location = new Point(330, 310);
-        lblSubtitulo.Name = "lblSubtitulo";
-        lblSubtitulo.Size = new Size(340, 20);
-        lblSubtitulo.TabIndex = 1;
-        lblSubtitulo.Text = "Los módulos de trabajo se habilitarán en las siguientes etapas.";
-        lblSubtitulo.TextAlign = ContentAlignment.MiddleCenter;
-
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(1000, 650);
+        ClientSize = new Size(1200, 760);
         Controls.Add(panelContenido);
+        Controls.Add(panelNavegacion);
         Controls.Add(estadoPrincipal);
         Controls.Add(menuPrincipal);
         MainMenuStrip = menuPrincipal;
-        MinimumSize = new Size(800, 500);
+        MinimumSize = new Size(1000, 650);
         Name = "FrmPrincipal";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Inventario UCE";
@@ -245,8 +229,6 @@ partial class FrmPrincipal
         menuPrincipal.PerformLayout();
         estadoPrincipal.ResumeLayout(false);
         estadoPrincipal.PerformLayout();
-        panelContenido.ResumeLayout(false);
-        panelContenido.PerformLayout();
         ResumeLayout(false);
         PerformLayout();
     }

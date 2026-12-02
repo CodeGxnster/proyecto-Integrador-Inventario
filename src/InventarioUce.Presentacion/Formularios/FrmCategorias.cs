@@ -21,6 +21,7 @@ public partial class FrmCategorias : Form
         _servicioCategorias = servicioCategorias;
         _sesionActual = sesionActual;
         InitializeComponent();
+        TemaVisual.AplicarFormulario(this);
     }
 
     private async void FrmCategorias_Shown(object? sender, EventArgs e)

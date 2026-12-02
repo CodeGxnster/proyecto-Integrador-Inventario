@@ -32,6 +32,7 @@ public partial class FrmPedidos : Form
         _servicioProductos = servicioProductos;
         _sesionActual = sesionActual;
         InitializeComponent();
+        TemaVisual.AplicarFormulario(this);
     }
 
     private async void FrmPedidos_Shown(object? sender, EventArgs e)

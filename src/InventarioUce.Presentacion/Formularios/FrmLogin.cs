@@ -16,6 +16,8 @@ public partial class FrmLogin : Form
     {
         _servicioAutenticacion = servicioAutenticacion;
         InitializeComponent();
+        TemaVisual.AplicarFormulario(this);
+        lblMensaje.ForeColor = TemaVisual.ColorPeligro;
     }
 
     private async void btnIngresar_Click(object? sender, EventArgs e)

@@ -24,6 +24,7 @@ public partial class FrmProductos : Form
         _servicioCategorias = servicioCategorias;
         _sesionActual = sesionActual;
         InitializeComponent();
+        TemaVisual.AplicarFormulario(this);
     }
 
     private async void FrmProductos_Shown(object? sender, EventArgs e)
@@ -118,13 +119,13 @@ public partial class FrmProductos : Form
 
             if (producto.StockBajo)
             {
-                fila.DefaultCellStyle.BackColor = Color.FromArgb(255, 243, 205);
-                fila.DefaultCellStyle.ForeColor = Color.FromArgb(90, 60, 0);
+                fila.DefaultCellStyle.BackColor = TemaVisual.ColorFilaBaja;
+                fila.DefaultCellStyle.ForeColor = TemaVisual.ColorTextoBaja;
             }
             else
             {
-                fila.DefaultCellStyle.BackColor = Color.White;
-                fila.DefaultCellStyle.ForeColor = Color.Black;
+                fila.DefaultCellStyle.BackColor = TemaVisual.ColorTarjeta;
+                fila.DefaultCellStyle.ForeColor = TemaVisual.ColorTexto;
             }
         }
     }
