@@ -45,6 +45,7 @@ public static class RegistroDependencias
         servicios.AddScoped<IValidator<AjusteStockDto>, AjusteStockValidator>();
         servicios.AddScoped<IValidadorPermisos, ValidadorPermisos>();
         servicios.AddScoped<IServicioAutenticacion, ServicioAutenticacion>();
+        servicios.AddScoped<IServicioCategorias, ServicioCategorias>();
         servicios.AddScoped<IInicializadorDatos, SembradorUsuarios>();
 
         return servicios;
