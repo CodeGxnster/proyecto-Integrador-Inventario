@@ -50,6 +50,7 @@ public static class RegistroDependencias
         servicios.AddScoped<IServicioCategorias, ServicioCategorias>();
         servicios.AddScoped<IServicioProductos, ServicioProductos>();
         servicios.AddScoped<IServicioClientes, ServicioClientes>();
+        servicios.AddScoped<IServicioPedidos, ServicioPedidos>();
         servicios.AddScoped<IInicializadorDatos, SembradorUsuarios>();
 
         return servicios;
