@@ -80,6 +80,8 @@ internal static class Program
             servicios.AddSingleton<IConfiguration>(configuracion);
             servicios.Configure<OpcionesAplicacion>(
                 configuracion.GetSection(OpcionesAplicacion.Seccion));
+            servicios.Configure<OpcionesInventario>(
+                configuracion.GetSection(OpcionesInventario.Seccion));
             servicios.AgregarInventario(cadenaConexion);
             servicios.AddTransient<FrmLogin>();
             servicios.AddTransient<FrmPrincipal>();

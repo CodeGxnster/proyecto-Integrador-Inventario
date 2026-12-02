@@ -40,6 +40,9 @@ public static class RegistroDependencias
         servicios.AddSingleton<ISesionActual, SesionActual>();
 
         servicios.AddScoped<IValidator<SolicitudLoginDto>, SolicitudLoginValidator>();
+        servicios.AddScoped<IValidator<GuardarCategoriaDto>, GuardarCategoriaValidator>();
+        servicios.AddScoped<IValidator<GuardarProductoDto>, GuardarProductoValidator>();
+        servicios.AddScoped<IValidator<AjusteStockDto>, AjusteStockValidator>();
         servicios.AddScoped<IValidadorPermisos, ValidadorPermisos>();
         servicios.AddScoped<IServicioAutenticacion, ServicioAutenticacion>();
         servicios.AddScoped<IInicializadorDatos, SembradorUsuarios>();

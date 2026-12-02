@@ -190,7 +190,7 @@ La presentación obtiene los servicios por inyección de dependencias. El regist
   - Los permisos de la etapa 300 se respetan en los formularios y en los servicios.
 - Depende de: 300.
 - Rama: `catalog-management`.
-- Estado: pendiente.
+- Estado: en progreso.
 
 ### Etapa 500: Clientes y pedidos con detalle
 
