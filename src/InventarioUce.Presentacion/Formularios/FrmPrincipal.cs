@@ -152,7 +152,6 @@ public partial class FrmPrincipal : Form
         };
 
         logo.Controls.Add(lblLogo, 0, 0);
-        logo.Controls.Add(lblLogoSub, 0, 1);
 
         var botones = new FlowLayoutPanel
         {
