@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+logs/
+publish/
+TestResults/
+.idea/
+*.DotSettings.user

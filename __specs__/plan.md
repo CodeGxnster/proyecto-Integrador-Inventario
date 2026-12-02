@@ -145,7 +145,7 @@ La presentación obtiene los servicios por inyección de dependencias. El regist
   - El README explica cómo compilar, ejecutar y preparar la base de datos.
 - Depende de: nada.
 - Rama: `architecture-and-configuration`.
-- Estado: pendiente.
+- Estado: en progreso.
 
 ### Etapa 200: Modelo de datos y persistencia
 
