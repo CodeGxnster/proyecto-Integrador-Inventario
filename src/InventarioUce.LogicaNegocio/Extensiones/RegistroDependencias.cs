@@ -2,7 +2,9 @@ using InventarioUce.AccesoDatos.Conexion;
 using InventarioUce.AccesoDatos.Contexto;
 using InventarioUce.AccesoDatos.Contratos;
 using InventarioUce.AccesoDatos.Repositorios;
+using InventarioUce.AccesoDatos.Semillas;
 using InventarioUce.Comun.Conexion;
+using InventarioUce.Comun.Persistencia;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -26,6 +28,7 @@ public static class RegistroDependencias
 
         servicios.AddScoped(typeof(IRepositorio<>), typeof(Repositorio<>));
         servicios.AddScoped<IUnidadDeTrabajo, UnidadDeTrabajo>();
+        servicios.AddScoped<IInicializadorDatos, SembradorDatosIniciales>();
 
         return servicios;
     }

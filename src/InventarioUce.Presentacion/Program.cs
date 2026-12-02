@@ -1,5 +1,6 @@
 using InventarioUce.Comun.Configuracion;
 using InventarioUce.Comun.Conexion;
+using InventarioUce.Comun.Persistencia;
 using InventarioUce.LogicaNegocio.Extensiones;
 using InventarioUce.Presentacion.Formularios;
 using Microsoft.Extensions.Configuration;
@@ -97,6 +98,29 @@ internal static class Program
             }
 
             Log.Information("Conexión con la base de datos verificada: {Mensaje}", comprobacion.Mensaje);
+
+            try
+            {
+                using var alcance = proveedor.CreateScope();
+                var inicializadores = alcance.ServiceProvider.GetServices<IInicializadorDatos>();
+
+                foreach (var inicializador in inicializadores)
+                {
+                    inicializador.InicializarAsync().GetAwaiter().GetResult();
+                }
+
+                Log.Information("Datos iniciales verificados correctamente");
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, "No se pudieron preparar los datos iniciales");
+                MostrarError(
+                    "Datos iniciales no disponibles",
+                    $"No se pudieron preparar los datos iniciales de la base de datos.{Environment.NewLine}{Environment.NewLine}" +
+                    $"{ex.Message}{Environment.NewLine}{Environment.NewLine}" +
+                    "Verifique que la migración de la base de datos esté aplicada.");
+                return;
+            }
 
             var opciones = proveedor
                 .GetRequiredService<IOptions<OpcionesAplicacion>>()
