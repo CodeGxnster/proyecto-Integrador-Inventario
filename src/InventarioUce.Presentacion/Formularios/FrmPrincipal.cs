@@ -2,6 +2,7 @@ using InventarioUce.Comun.Configuracion;
 using InventarioUce.Comun.Conexion;
 using InventarioUce.Comun.Seguridad;
 using InventarioUce.LogicaNegocio.Servicios;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Serilog;
 
@@ -17,18 +18,21 @@ public partial class FrmPrincipal : Form
     private readonly IComprobadorConexion _comprobadorConexion;
     private readonly ISesionActual _sesionActual;
     private readonly IServicioAutenticacion _servicioAutenticacion;
+    private readonly IServiceProvider _proveedorServicios;
     private bool _salidaConfirmada;
 
     public FrmPrincipal(
         IOptions<OpcionesAplicacion> opciones,
         IComprobadorConexion comprobadorConexion,
         ISesionActual sesionActual,
-        IServicioAutenticacion servicioAutenticacion)
+        IServicioAutenticacion servicioAutenticacion,
+        IServiceProvider proveedorServicios)
     {
         _opciones = opciones.Value;
         _comprobadorConexion = comprobadorConexion;
         _sesionActual = sesionActual;
         _servicioAutenticacion = servicioAutenticacion;
+        _proveedorServicios = proveedorServicios;
         InitializeComponent();
         AplicarOpciones();
         AplicarSesion();
@@ -71,6 +75,34 @@ public partial class FrmPrincipal : Form
     {
         Log.Information("Ventana principal cerrada");
         base.OnFormClosed(e);
+    }
+
+    private void menuCategorias_Click(object? sender, EventArgs e)
+    {
+        AbrirFormulario<FrmCategorias>();
+    }
+
+    private void menuProductos_Click(object? sender, EventArgs e)
+    {
+        AbrirFormulario<FrmProductos>();
+    }
+
+    private void AbrirFormulario<TFormulario>() where TFormulario : Form
+    {
+        try
+        {
+            using var formulario = _proveedorServicios.GetRequiredService<TFormulario>();
+            formulario.ShowDialog(this);
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "Error al abrir el formulario {Formulario}", typeof(TFormulario).Name);
+            MessageBox.Show(
+                "No se pudo abrir el formulario solicitado.",
+                "Inventario UCE",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error);
+        }
     }
 
     private void menuCerrarSesion_Click(object? sender, EventArgs e)

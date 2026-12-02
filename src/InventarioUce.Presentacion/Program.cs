@@ -85,6 +85,8 @@ internal static class Program
             servicios.AgregarInventario(cadenaConexion);
             servicios.AddTransient<FrmLogin>();
             servicios.AddTransient<FrmPrincipal>();
+            servicios.AddTransient<FrmCategorias>();
+            servicios.AddTransient<FrmProductos>();
 
             using var proveedor = servicios.BuildServiceProvider();
 

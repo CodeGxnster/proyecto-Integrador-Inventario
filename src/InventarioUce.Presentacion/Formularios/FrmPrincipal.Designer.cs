@@ -7,6 +7,9 @@ partial class FrmPrincipal
     private System.ComponentModel.IContainer? components = null;
 
     private MenuStrip menuPrincipal = null!;
+    private ToolStripMenuItem menuCatalogo = null!;
+    private ToolStripMenuItem menuCategorias = null!;
+    private ToolStripMenuItem menuProductos = null!;
     private ToolStripMenuItem menuArchivo = null!;
     private ToolStripMenuItem menuCerrarSesion = null!;
     private ToolStripSeparator menuSeparadorArchivo = null!;
@@ -39,6 +42,9 @@ partial class FrmPrincipal
         components = new System.ComponentModel.Container();
 
         menuPrincipal = new MenuStrip();
+        menuCatalogo = new ToolStripMenuItem();
+        menuCategorias = new ToolStripMenuItem();
+        menuProductos = new ToolStripMenuItem();
         menuArchivo = new ToolStripMenuItem();
         menuCerrarSesion = new ToolStripMenuItem();
         menuSeparadorArchivo = new ToolStripSeparator();
@@ -63,6 +69,7 @@ partial class FrmPrincipal
 
         menuPrincipal.Items.AddRange(new ToolStripItem[]
         {
+            menuCatalogo,
             menuArchivo,
             menuAyuda
         });
@@ -70,6 +77,25 @@ partial class FrmPrincipal
         menuPrincipal.Name = "menuPrincipal";
         menuPrincipal.Size = new Size(1000, 24);
         menuPrincipal.TabIndex = 0;
+
+        menuCatalogo.DropDownItems.AddRange(new ToolStripItem[]
+        {
+            menuCategorias,
+            menuProductos
+        });
+        menuCatalogo.Name = "menuCatalogo";
+        menuCatalogo.Size = new Size(67, 20);
+        menuCatalogo.Text = "Catálogo";
+
+        menuCategorias.Name = "menuCategorias";
+        menuCategorias.Size = new Size(150, 22);
+        menuCategorias.Text = "Categorías";
+        menuCategorias.Click += menuCategorias_Click;
+
+        menuProductos.Name = "menuProductos";
+        menuProductos.Size = new Size(150, 22);
+        menuProductos.Text = "Productos";
+        menuProductos.Click += menuProductos_Click;
 
         menuArchivo.DropDownItems.AddRange(new ToolStripItem[]
         {
