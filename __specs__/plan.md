@@ -208,7 +208,7 @@ La presentación obtiene los servicios por inyección de dependencias. El regist
   - Se muestran mensajes de error y confirmación en todas las operaciones.
 - Depende de: 400.
 - Rama: `customers-and-orders`.
-- Estado: en progreso.
+- Estado: terminada.
 
 ### Etapa 600: Integración y entrega
 
