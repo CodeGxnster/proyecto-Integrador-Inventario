@@ -1,6 +1,6 @@
 # Inventario UCE
 
-Aplicación de escritorio para administrar el inventario de un negocio pequeño. Permite iniciar sesión, consultar un panel general, gestionar categorías y productos, Registrar clientes y trabajar con pedidos maestro-detalle, descontando existencias de forma transaccional.
+Aplicación de escritorio para administrar el inventario de un negocio pequeño. Permite iniciar sesión, consultar un panel general, gestionar categorías y productos, registrar clientes y trabajar con pedidos maestro-detalle, descontando existencias de forma transaccional.
 
 La interfaz usa un tema oscuro sencillo, con barra lateral de navegación, tarjetas de resumen y formularios de trabajo.
 
@@ -17,68 +17,97 @@ La interfaz usa un tema oscuro sencillo, con barra lateral de navegación, tarje
 ## Requisitos previos
 
 - Windows 10 u 11.
-- .NET 10 SDK instalado en el host Windows.
-- SQL Server Express escuchando en `localhost\SQLEXPRESS`.
-- WSL2 para editar el proyecto y ejecutar los comandos.
-- Los comandos `dotnet-win` y `sqlexpress` disponibles en el PATH.
+- SDK de .NET 10.
+- Visual Studio 2026, o la versión de Visual Studio compatible con .NET 10, con la carga de trabajo `Desarrollo de escritorio de .NET`.
+- SQL Server Express instalado y escuchando en `localhost\SQLEXPRESS`.
+- SQL Server Management Studio, opcional pero recomendado para administrar la base de datos.
 
-No se necesita Visual Studio ni SQL Server Management Studio.
+## Abrir y ejecutar desde Visual Studio
 
-## Estructura del repositorio
+1. Abrir `src/InventarioUce.sln` con Visual Studio.
+2. Esperar a que Visual Studio restaure los paquetes NuGet.
+3. En el Explorador de soluciones, hacer clic derecho sobre `InventarioUce.Presentacion` y elegir `Establecer como proyecto de inicio`.
+4. Revisar la cadena de conexión en `src/InventarioUce.Presentacion/appsettings.json`.
+5. Presionar `F5` para compilar y ejecutar.
 
-- `src/InventarioUce.sln`: solución principal.
-- `src/InventarioUce.Comun`: contratos compartidos, opciones, resultados y seguridad.
-- `src/InventarioUce.Entidades`: entidades del dominio y DTOs.
-- `src/InventarioUce.AccesoDatos`: contexto de EF Core, configuraciones, migraciones, repositorios, unidad de trabajo y sembradores.
-- `src/InventarioUce.LogicaNegocio`: servicios, validadores, reglas de negocio y registro de dependencias.
-- `src/InventarioUce.Presentacion`: formularios Windows Forms, tema visual y punto de arranque.
-- `database/crear_base.sql`: script que crea la base de datos vacía.
-- `__specs__`: plan del proyecto, especificaciones y deuda técnica.
-- `global.json`: versión del SDK fijada para el repositorio.
-- `publish`: carpeta local de publicación Release, excluida de Git.
+La ventana de acceso se abre en el escritorio de Windows.
+
+## Usuarios de prueba
+
+La aplicación crea estos usuarios la primera vez que arranca, si todavía no existen:
+
+| Usuario | Contraseña | Rol |
+| --- | --- | --- |
+| `admin` | `Admin123*` | Administrador |
+| `vendedor` | `Vendedor123*` | Vendedor |
+
+El administrador puede crear, editar y eliminar en todos los módulos. El vendedor puede consultar el catálogo, gestionar clientes y registrar o editar pedidos, pero no puede modificar el catálogo ni eliminar pedidos.
+
+Estas contraseñas son solo para pruebas. En un entorno real deben cambiarse antes de usar la aplicación.
 
 ## Preparar la base de datos
 
-Ejecutar desde la raíz del repositorio:
+La base se llama `InventarioUceDb` y usa autenticación de Windows.
 
-```bash
-sqlexpress run -d master database/crear_base.sql
-dotnet-win ef database update --project src/InventarioUce.AccesoDatos/InventarioUce.AccesoDatos.csproj
+### Opción 1: SQL Server Management Studio
+
+1. Abrir SQL Server Management Studio.
+2. Conectarse a `localhost\SQLEXPRESS` con autenticación de Windows.
+3. Abrir el archivo `database/crear_base.sql` y ejecutarlo. El script crea la base si no existe.
+4. Aplicar las migraciones de Entity Framework Core.
+
+Desde la Consola del Administrador de paquetes de Visual Studio:
+
+```powershell
+Update-Database -Project InventarioUce.AccesoDatos -StartupProject InventarioUce.AccesoDatos
 ```
 
-El primer comando crea `InventarioUceDb` si no existe. El segundo aplica las migraciones y crea las tablas del sistema.
+Si la consola indica que el comando no existe, instalar la herramienta de Entity Framework Core:
 
-Verificar la base:
+```powershell
+dotnet tool install --global dotnet-ef
+```
+
+Y aplicar las migraciones desde la terminal:
 
 ```bash
-sqlexpress query -d master "SELECT name FROM sys.databases WHERE name = 'InventarioUceDb'"
-sqlexpress tables -d InventarioUceDb
+dotnet ef database update --project src/InventarioUce.AccesoDatos/InventarioUce.AccesoDatos.csproj --startup-project src/InventarioUce.AccesoDatos/InventarioUce.AccesoDatos.csproj
+```
+
+### Opción 2: línea de comandos con sqlcmd
+
+```bash
+sqlcmd -S localhost\SQLEXPRESS -E -C -i database/crear_base.sql
+dotnet ef database update --project src/InventarioUce.AccesoDatos/InventarioUce.AccesoDatos.csproj --startup-project src/InventarioUce.AccesoDatos/InventarioUce.AccesoDatos.csproj
+```
+
+Verificar que la base y las tablas existan:
+
+```bash
+sqlcmd -S localhost\SQLEXPRESS -E -C -d InventarioUceDb -Q "SELECT name FROM sys.tables ORDER BY name"
 ```
 
 ## Compilar, ejecutar y publicar
 
-```bash
-dotnet-win build src/InventarioUce.sln -c Release
-dotnet-win run --project src/InventarioUce.Presentacion/InventarioUce.Presentacion.csproj
-```
-
-Para ejecutar una compilación ya construida:
+Desde la raíz del repositorio:
 
 ```bash
-dotnet-win run --no-build -c Release --project src/InventarioUce.Presentacion/InventarioUce.Presentacion.csproj
+dotnet restore src/InventarioUce.sln
+dotnet build src/InventarioUce.sln -c Release
+dotnet run --project src/InventarioUce.Presentacion/InventarioUce.Presentacion.csproj
 ```
 
 Para generar la publicación:
 
 ```bash
-dotnet-win publish src/InventarioUce.Presentacion/InventarioUce.Presentacion.csproj -c Release -o publish
+dotnet publish src/InventarioUce.Presentacion/InventarioUce.Presentacion.csproj -c Release -o publish
 ```
 
 La publicación queda en `publish/InventarioUce.Presentacion.exe`. La carpeta `publish` está excluida del control de versiones.
 
 ## Configuración
 
-La configuración vive en `src/InventarioUce.Presentacion/appsettings.json` y se copia a la salida al compilar.
+La configuración vive en `src/InventarioUce.Presentacion/appsettings.json` y se copia a la carpeta de salida al compilar o publicar.
 
 - `ConnectionStrings:InventarioUce`: cadena de conexión a SQL Server. Usa autenticación de Windows.
 - `Aplicacion:Nombre`: nombre que se muestra en la ventana.
@@ -88,15 +117,6 @@ La configuración vive en `src/InventarioUce.Presentacion/appsettings.json` y se
 - `Serilog`: niveles y destinos del registro.
 
 Si se modifica el archivo, hay que volver a compilar o publicar para actualizar la copia de salida.
-
-## Usuarios de prueba
-
-- `admin` / `Admin123*`, rol `Administrador`.
-- `vendedor` / `Vendedor123*`, rol `Vendedor`.
-
-El administrador puede crear, editar y eliminar en todos los módulos. El vendedor puede consultar el catálogo, gestionar clientes y registrar o editar pedidos, pero no puede modificar el catálogo ni eliminar pedidos.
-
-Estas contraseñas son solo para pruebas. En un entorno real deben cambiarse y no deben quedar en el repositorio.
 
 ## Uso de la aplicación
 
@@ -110,6 +130,19 @@ Estas contraseñas son solo para pruebas. En un entorno real deben cambiarse y n
 ## Registro de eventos
 
 Los registros se escriben en consola y en un archivo diario dentro de `logs`, por ejemplo `logs/inventario-20261202.log`. La carpeta está excluida del control de versiones. No se registran contraseñas.
+
+## Estructura del repositorio
+
+- `src/InventarioUce.sln`: solución principal.
+- `src/InventarioUce.Comun`: contratos compartidos, opciones, resultados y seguridad.
+- `src/InventarioUce.Entidades`: entidades del dominio y DTOs.
+- `src/InventarioUce.AccesoDatos`: contexto de EF Core, configuraciones, migraciones, repositorios, unidad de trabajo y sembradores.
+- `src/InventarioUce.LogicaNegocio`: servicios, validadores, reglas de negocio y registro de dependencias.
+- `src/InventarioUce.Presentacion`: formularios Windows Forms, tema visual y punto de arranque.
+- `database/crear_base.sql`: script que crea la base de datos vacía.
+- `__specs__`: plan del proyecto, especificaciones y deuda técnica.
+- `global.json`: versión del SDK fijada para el repositorio.
+- `publish`: carpeta local de publicación Release, excluida de Git.
 
 ## Reglas de dependencia
 
@@ -131,9 +164,8 @@ Los registros se escriben en consola y en un archivo diario dentro de `logs`, po
 
 El detalle de cada etapa está en `__specs__/plan.md`. Las decisiones pendientes y los problemas conocidos se anotan en `__specs__/deuda_tecnica.md`.
 
-## Notas de entorno
+## Notas
 
-- No se usan herramientas gráficas de base de datos. Las consultas se hacen con `sqlexpress` o `sqlcmd`.
-- Los proyectos que apuntan a `net10.0-windows` se compilan con `dotnet-win`, no con el `dotnet` de Linux.
 - La aplicación avisa con un mensaje claro si la base de datos no está disponible y no se cierra de forma abrupta.
 - Los formularios usan un tema oscuro compartido definido en `src/InventarioUce.Presentacion/TemaVisual.cs`.
+- Si se cambia el puerto o el nombre de la instancia de SQL Server, ajustar `ConnectionStrings:InventarioUce`.
