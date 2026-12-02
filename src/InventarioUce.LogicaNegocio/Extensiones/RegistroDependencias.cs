@@ -6,7 +6,11 @@ using InventarioUce.AccesoDatos.Semillas;
 using InventarioUce.Comun.Conexion;
 using InventarioUce.Comun.Persistencia;
 using InventarioUce.Comun.Seguridad;
+using InventarioUce.Entidades.Dtos;
 using InventarioUce.LogicaNegocio.Seguridad;
+using InventarioUce.LogicaNegocio.Servicios;
+using InventarioUce.LogicaNegocio.Validadores;
+using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -34,6 +38,11 @@ public static class RegistroDependencias
 
         servicios.AddSingleton<IHashContrasena, HashContrasenaPbkdf2>();
         servicios.AddSingleton<ISesionActual, SesionActual>();
+
+        servicios.AddScoped<IValidator<SolicitudLoginDto>, SolicitudLoginValidator>();
+        servicios.AddScoped<IValidadorPermisos, ValidadorPermisos>();
+        servicios.AddScoped<IServicioAutenticacion, ServicioAutenticacion>();
+        servicios.AddScoped<IInicializadorDatos, SembradorUsuarios>();
 
         return servicios;
     }

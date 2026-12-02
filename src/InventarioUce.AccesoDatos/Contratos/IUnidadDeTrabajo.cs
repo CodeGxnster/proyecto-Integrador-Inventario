@@ -4,7 +4,7 @@ namespace InventarioUce.AccesoDatos.Contratos;
 /// Agrupa los repositorios y controla el guardado y las transacciones
 /// de una unidad de trabajo.
 /// </summary>
-public interface IUnidadDeTrabajo : IAsyncDisposable
+public interface IUnidadDeTrabajo : IDisposable, IAsyncDisposable
 {
     IRepositorio<T> Repositorio<T>() where T : class;
 

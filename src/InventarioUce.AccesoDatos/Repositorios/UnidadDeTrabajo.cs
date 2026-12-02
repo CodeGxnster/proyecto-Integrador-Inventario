@@ -72,6 +72,33 @@ public sealed class UnidadDeTrabajo : IUnidadDeTrabajo
         _transaccion = null;
     }
 
+    public void Dispose()
+    {
+        if (_liberada)
+        {
+            return;
+        }
+
+        if (_transaccion is not null)
+        {
+            try
+            {
+                _transaccion.Rollback();
+            }
+            catch
+            {
+                // La transacción ya pudo haber sido cerrada por SQL Server.
+            }
+
+            _transaccion.Dispose();
+            _transaccion = null;
+        }
+
+        _repositorios.Clear();
+        _contexto.Dispose();
+        _liberada = true;
+    }
+
     public async ValueTask DisposeAsync()
     {
         if (_liberada)
