@@ -88,6 +88,7 @@ internal static class Program
             servicios.AddTransient<FrmCategorias>();
             servicios.AddTransient<FrmProductos>();
             servicios.AddTransient<FrmClientes>();
+            servicios.AddTransient<FrmPedidos>();
 
             using var proveedor = servicios.BuildServiceProvider();
 

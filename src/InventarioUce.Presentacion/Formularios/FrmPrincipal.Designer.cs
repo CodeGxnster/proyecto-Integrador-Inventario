@@ -12,6 +12,7 @@ partial class FrmPrincipal
     private ToolStripMenuItem menuProductos = null!;
     private ToolStripMenuItem menuVentas = null!;
     private ToolStripMenuItem menuClientes = null!;
+    private ToolStripMenuItem menuPedidos = null!;
     private ToolStripMenuItem menuArchivo = null!;
     private ToolStripMenuItem menuCerrarSesion = null!;
     private ToolStripSeparator menuSeparadorArchivo = null!;
@@ -49,6 +50,7 @@ partial class FrmPrincipal
         menuProductos = new ToolStripMenuItem();
         menuVentas = new ToolStripMenuItem();
         menuClientes = new ToolStripMenuItem();
+        menuPedidos = new ToolStripMenuItem();
         menuArchivo = new ToolStripMenuItem();
         menuCerrarSesion = new ToolStripMenuItem();
         menuSeparadorArchivo = new ToolStripSeparator();
@@ -104,7 +106,8 @@ partial class FrmPrincipal
 
         menuVentas.DropDownItems.AddRange(new ToolStripItem[]
         {
-            menuClientes
+            menuClientes,
+            menuPedidos
         });
         menuVentas.Name = "menuVentas";
         menuVentas.Size = new Size(55, 20);
@@ -114,6 +117,11 @@ partial class FrmPrincipal
         menuClientes.Size = new Size(150, 22);
         menuClientes.Text = "Clientes";
         menuClientes.Click += menuClientes_Click;
+
+        menuPedidos.Name = "menuPedidos";
+        menuPedidos.Size = new Size(150, 22);
+        menuPedidos.Text = "Pedidos";
+        menuPedidos.Click += menuPedidos_Click;
 
         menuArchivo.DropDownItems.AddRange(new ToolStripItem[]
         {
