@@ -43,6 +43,8 @@ public static class RegistroDependencias
         servicios.AddScoped<IValidator<GuardarCategoriaDto>, GuardarCategoriaValidator>();
         servicios.AddScoped<IValidator<GuardarProductoDto>, GuardarProductoValidator>();
         servicios.AddScoped<IValidator<AjusteStockDto>, AjusteStockValidator>();
+        servicios.AddScoped<IValidator<GuardarClienteDto>, GuardarClienteValidator>();
+        servicios.AddScoped<IValidator<GuardarPedidoDto>, GuardarPedidoValidator>();
         servicios.AddScoped<IValidadorPermisos, ValidadorPermisos>();
         servicios.AddScoped<IServicioAutenticacion, ServicioAutenticacion>();
         servicios.AddScoped<IServicioCategorias, ServicioCategorias>();
