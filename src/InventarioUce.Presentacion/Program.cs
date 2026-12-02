@@ -1,5 +1,8 @@
 using InventarioUce.Comun.Configuracion;
+using InventarioUce.Presentacion.Formularios;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using Serilog;
 
 namespace InventarioUce.Presentacion;
@@ -57,9 +60,17 @@ internal static class Program
                     $"La aplicación encontró un error no controlado.{Environment.NewLine}{Environment.NewLine}{excepcion.Message}");
             };
 
-            var opciones = configuracion
-                .GetSection(OpcionesAplicacion.Seccion)
-                .Get<OpcionesAplicacion>() ?? new OpcionesAplicacion();
+            var servicios = new ServiceCollection();
+            servicios.AddSingleton<IConfiguration>(configuracion);
+            servicios.Configure<OpcionesAplicacion>(
+                configuracion.GetSection(OpcionesAplicacion.Seccion));
+            servicios.AddTransient<FrmPrincipal>();
+
+            using var proveedor = servicios.BuildServiceProvider();
+
+            var opciones = proveedor
+                .GetRequiredService<IOptions<OpcionesAplicacion>>()
+                .Value;
 
             Log.Information(
                 "Iniciando {Aplicacion} versión {Version} en el entorno {Entorno}",
@@ -67,7 +78,7 @@ internal static class Program
                 opciones.Version,
                 opciones.Entorno);
 
-            Application.Run(new Form1());
+            Application.Run(proveedor.GetRequiredService<FrmPrincipal>());
 
             Log.Information("Finalizando la aplicación");
         }
