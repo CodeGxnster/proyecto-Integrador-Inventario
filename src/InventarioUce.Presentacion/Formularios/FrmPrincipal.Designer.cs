@@ -10,6 +10,8 @@ partial class FrmPrincipal
     private ToolStripMenuItem menuArchivo = null!;
     private ToolStripMenuItem menuSalir = null!;
     private ToolStripMenuItem menuAyuda = null!;
+    private ToolStripMenuItem menuEstadoBaseDatos = null!;
+    private ToolStripSeparator menuSeparadorAyuda = null!;
     private ToolStripMenuItem menuAcercaDe = null!;
     private StatusStrip estadoPrincipal = null!;
     private ToolStripStatusLabel lblAplicacion = null!;
@@ -37,6 +39,8 @@ partial class FrmPrincipal
         menuArchivo = new ToolStripMenuItem();
         menuSalir = new ToolStripMenuItem();
         menuAyuda = new ToolStripMenuItem();
+        menuEstadoBaseDatos = new ToolStripMenuItem();
+        menuSeparadorAyuda = new ToolStripSeparator();
         menuAcercaDe = new ToolStripMenuItem();
         estadoPrincipal = new StatusStrip();
         lblAplicacion = new ToolStripStatusLabel();
@@ -77,11 +81,21 @@ partial class FrmPrincipal
 
         menuAyuda.DropDownItems.AddRange(new ToolStripItem[]
         {
+            menuEstadoBaseDatos,
+            menuSeparadorAyuda,
             menuAcercaDe
         });
         menuAyuda.Name = "menuAyuda";
         menuAyuda.Size = new Size(53, 20);
         menuAyuda.Text = "A&yuda";
+
+        menuEstadoBaseDatos.Name = "menuEstadoBaseDatos";
+        menuEstadoBaseDatos.Size = new Size(200, 22);
+        menuEstadoBaseDatos.Text = "Estado de la base de datos";
+        menuEstadoBaseDatos.Click += menuEstadoBaseDatos_Click;
+
+        menuSeparadorAyuda.Name = "menuSeparadorAyuda";
+        menuSeparadorAyuda.Size = new Size(197, 6);
 
         menuAcercaDe.Name = "menuAcercaDe";
         menuAcercaDe.Size = new Size(150, 22);

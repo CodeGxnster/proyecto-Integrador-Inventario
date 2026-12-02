@@ -1,4 +1,6 @@
 using InventarioUce.Comun.Configuracion;
+using InventarioUce.Comun.Conexion;
+using InventarioUce.LogicaNegocio.Extensiones;
 using InventarioUce.Presentacion.Formularios;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -60,13 +62,41 @@ internal static class Program
                     $"La aplicación encontró un error no controlado.{Environment.NewLine}{Environment.NewLine}{excepcion.Message}");
             };
 
+            var cadenaConexion = configuracion.GetConnectionString("InventarioUce");
+
+            if (string.IsNullOrWhiteSpace(cadenaConexion))
+            {
+                Log.Error("No se encontró la cadena de conexión InventarioUce");
+                MostrarError(
+                    "Configuración incompleta",
+                    "No se encontró la cadena de conexión InventarioUce en appsettings.json.");
+                return;
+            }
+
             var servicios = new ServiceCollection();
             servicios.AddSingleton<IConfiguration>(configuracion);
             servicios.Configure<OpcionesAplicacion>(
                 configuracion.GetSection(OpcionesAplicacion.Seccion));
+            servicios.AgregarInventario(cadenaConexion);
             servicios.AddTransient<FrmPrincipal>();
 
             using var proveedor = servicios.BuildServiceProvider();
+
+            var comprobacion = proveedor
+                .GetRequiredService<IComprobadorConexion>()
+                .Verificar();
+
+            if (!comprobacion.Exito)
+            {
+                Log.Error("No se pudo verificar la conexión con la base de datos: {Mensaje}", comprobacion.Mensaje);
+                MostrarError(
+                    "Base de datos no disponible",
+                    $"{comprobacion.Mensaje}{Environment.NewLine}{Environment.NewLine}" +
+                    "Ejecute el script database/crear_base.sql y vuelva a intentarlo.");
+                return;
+            }
+
+            Log.Information("Conexión con la base de datos verificada: {Mensaje}", comprobacion.Mensaje);
 
             var opciones = proveedor
                 .GetRequiredService<IOptions<OpcionesAplicacion>>()

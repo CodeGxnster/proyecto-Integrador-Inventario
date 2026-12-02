@@ -1,4 +1,5 @@
 using InventarioUce.Comun.Configuracion;
+using InventarioUce.Comun.Conexion;
 using Microsoft.Extensions.Options;
 using Serilog;
 
@@ -11,11 +12,15 @@ namespace InventarioUce.Presentacion.Formularios;
 public partial class FrmPrincipal : Form
 {
     private readonly OpcionesAplicacion _opciones;
+    private readonly IComprobadorConexion _comprobadorConexion;
     private bool _salidaConfirmada;
 
-    public FrmPrincipal(IOptions<OpcionesAplicacion> opciones)
+    public FrmPrincipal(
+        IOptions<OpcionesAplicacion> opciones,
+        IComprobadorConexion comprobadorConexion)
     {
         _opciones = opciones.Value;
+        _comprobadorConexion = comprobadorConexion;
         InitializeComponent();
         AplicarOpciones();
     }
@@ -45,6 +50,30 @@ public partial class FrmPrincipal : Form
     private void menuSalir_Click(object? sender, EventArgs e)
     {
         Close();
+    }
+
+    private void menuEstadoBaseDatos_Click(object? sender, EventArgs e)
+    {
+        var resultado = _comprobadorConexion.Verificar();
+
+        if (resultado.Exito)
+        {
+            Log.Information("Comprobación manual de la base de datos: {Mensaje}", resultado.Mensaje);
+            MessageBox.Show(
+                resultado.Mensaje,
+                "Estado de la base de datos",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+            return;
+        }
+
+        Log.Warning("Comprobación manual fallida de la base de datos: {Mensaje}", resultado.Mensaje);
+        MessageBox.Show(
+            $"{resultado.Mensaje}{Environment.NewLine}{Environment.NewLine}" +
+            "Ejecute el script database/crear_base.sql y vuelva a intentarlo.",
+            "Estado de la base de datos",
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Error);
     }
 
     private void menuAcercaDe_Click(object? sender, EventArgs e)
