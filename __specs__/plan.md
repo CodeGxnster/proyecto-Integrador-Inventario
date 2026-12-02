@@ -173,7 +173,7 @@ La presentación obtiene los servicios por inyección de dependencias. El regist
   - El cierre de sesión vuelve al formulario de acceso.
 - Depende de: 200.
 - Rama: `authentication-and-authorization`.
-- Estado: en progreso.
+- Estado: terminada.
 
 ### Etapa 400: Gestión de categorías y productos
 
