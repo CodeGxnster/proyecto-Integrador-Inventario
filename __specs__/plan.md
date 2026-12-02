@@ -158,7 +158,7 @@ La presentación obtiene los servicios por inyección de dependencias. El regist
   - Las consultas de verificación con `sqlexpress` muestran los registros esperados.
 - Depende de: 100.
 - Rama: `data-model-and-persistence`.
-- Estado: en progreso.
+- Estado: terminada.
 
 ### Etapa 300: Autenticación y autorización
 
