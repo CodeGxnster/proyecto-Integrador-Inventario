@@ -127,7 +127,7 @@ Los registros se escriben en consola y en un archivo diario dentro de `logs`, po
 - Etapa 300, autenticación y autorización: terminada.
 - Etapa 400, gestión de categorías y productos: terminada.
 - Etapa 500, clientes y pedidos con detalle: terminada.
-- Etapa 600, integración y entrega: en verificación final.
+- Etapa 600, integración y entrega: terminada.
 
 El detalle de cada etapa está en `__specs__/plan.md`. Las decisiones pendientes y los problemas conocidos se anotan en `__specs__/deuda_tecnica.md`.
 

@@ -222,7 +222,7 @@ La presentación obtiene los servicios por inyección de dependencias. El regist
   - No quedan entradas críticas abiertas en `deuda_tecnica.md`.
 - Depende de: 500.
 - Rama: `integration-and-delivery`.
-- Estado: en progreso.
+- Estado: terminada.
 
 ## 9. Reglas de trabajo
 
