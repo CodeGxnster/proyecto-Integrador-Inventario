@@ -1,3 +1,5 @@
+using System.Drawing.Drawing2D;
+
 namespace InventarioUce.Presentacion;
 
 /// <summary>
@@ -13,6 +15,9 @@ public static class TemaVisual
     public static readonly Color ColorBorde = Color.FromArgb(55, 65, 81);
     public static readonly Color ColorBotonPrimario = Color.FromArgb(55, 65, 81);
     public static readonly Color ColorBotonSecundario = Color.FromArgb(36, 44, 58);
+    public static readonly Color ColorBotonExito = Color.FromArgb(22, 163, 74);
+    public static readonly Color ColorBotonPeligro = Color.FromArgb(220, 38, 38);
+    public static readonly Color ColorBotonAzul = Color.FromArgb(37, 99, 235);
     public static readonly Color ColorAdvertencia = Color.FromArgb(245, 158, 11);
     public static readonly Color ColorPeligro = Color.FromArgb(248, 113, 113);
     public static readonly Color ColorExito = Color.FromArgb(52, 211, 153);
@@ -37,7 +42,7 @@ public static class TemaVisual
             Cursor = Cursors.Hand
         };
 
-        AplicarEstiloBoton(boton, esPrimario ? ColorBotonPrimario : ColorBotonSecundario);
+        AplicarEstiloBoton(boton, ColorBotonParaAccion(texto, esPrimario));
         return boton;
     }
 
@@ -45,6 +50,7 @@ public static class TemaVisual
     {
         var tarjeta = new Panel
         {
+            Dock = DockStyle.Fill,
             BackColor = ColorTarjeta,
             Padding = new Padding(18, 12, 18, 12),
             Margin = new Padding(6)
@@ -58,8 +64,8 @@ public static class TemaVisual
             BackColor = ColorTarjeta
         };
 
-        contenido.RowStyles.Add(new RowStyle(SizeType.Absolute, 24F));
-        contenido.RowStyles.Add(new RowStyle(SizeType.Absolute, 48F));
+        contenido.RowStyles.Add(new RowStyle(SizeType.Absolute, 42F));
+        contenido.RowStyles.Add(new RowStyle(SizeType.Absolute, 56F));
         contenido.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
 
         var lblTitulo = new Label
@@ -172,6 +178,30 @@ public static class TemaVisual
         boton.FlatAppearance.BorderSize = 0;
         boton.FlatAppearance.MouseOverBackColor = ControlPaint.Light(colorFondo, 0.15f);
         boton.FlatAppearance.MouseDownBackColor = ControlPaint.Dark(colorFondo, 0.15f);
+        AplicarBordesRedondeados(boton);
+    }
+
+    public static Color ColorBotonParaAccion(string texto, bool esPrimario = true)
+    {
+        var accion = texto.ToLowerInvariant();
+
+        if (accion.Contains("eliminar") || accion.Contains("quitar"))
+        {
+            return ColorBotonPeligro;
+        }
+
+        if (accion.Contains("guardar") ||
+            accion.Contains("ingresar") ||
+            accion.Contains("buscar") ||
+            accion.Contains("actualizar") ||
+            accion.Contains("agregar") ||
+            accion.Contains("nuevo") ||
+            accion.Contains("aceptar"))
+        {
+            return ColorBotonExito;
+        }
+
+        return ColorBotonAzul;
     }
 
     private static void AplicarControles(Control.ControlCollection controles)
@@ -221,7 +251,7 @@ public static class TemaVisual
                     break;
 
                 case Button boton:
-                    AplicarEstiloBoton(boton, ColorBotonPrimario);
+                    AplicarEstiloBoton(boton, ColorBotonParaAccion(boton.Text));
                     break;
 
                 case CheckBox check:
@@ -251,6 +281,40 @@ public static class TemaVisual
                 AplicarControles(control.Controls);
             }
         }
+    }
+
+    public static void AplicarBordesRedondeados(Button boton)
+    {
+        void ActualizarRegion()
+        {
+            if (boton.Width <= 0 || boton.Height <= 0)
+            {
+                return;
+            }
+
+            const int radio = 10;
+            var ruta = new GraphicsPath();
+
+            try
+            {
+                ruta.AddArc(0, 0, radio * 2, radio * 2, 180, 90);
+                ruta.AddArc(boton.Width - radio * 2 - 1, 0, radio * 2, radio * 2, 270, 90);
+                ruta.AddArc(boton.Width - radio * 2 - 1, boton.Height - radio * 2 - 1, radio * 2, radio * 2, 0, 90);
+                ruta.AddArc(0, boton.Height - radio * 2 - 1, radio * 2, radio * 2, 90, 90);
+                ruta.CloseFigure();
+
+                var regionAnterior = boton.Region;
+                boton.Region = new Region(ruta);
+                regionAnterior?.Dispose();
+            }
+            finally
+            {
+                ruta.Dispose();
+            }
+        }
+
+        boton.Resize += (_, _) => ActualizarRegion();
+        ActualizarRegion();
     }
 
     private static void AplicarColoresMenu(ToolStripItemCollection items)

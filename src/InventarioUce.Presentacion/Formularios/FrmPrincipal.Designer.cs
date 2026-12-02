@@ -21,6 +21,7 @@ partial class FrmPrincipal
     private ToolStripMenuItem menuEstadoBaseDatos = null!;
     private ToolStripSeparator menuSeparadorAyuda = null!;
     private ToolStripMenuItem menuAcercaDe = null!;
+    private Panel panelCuerpo = null!;
     private Panel panelNavegacion = null!;
     private Panel panelContenido = null!;
     private StatusStrip estadoPrincipal = null!;
@@ -58,6 +59,7 @@ partial class FrmPrincipal
         menuEstadoBaseDatos = new ToolStripMenuItem();
         menuSeparadorAyuda = new ToolStripSeparator();
         menuAcercaDe = new ToolStripMenuItem();
+        panelCuerpo = new Panel();
         panelNavegacion = new Panel();
         panelContenido = new Panel();
         estadoPrincipal = new StatusStrip();
@@ -168,19 +170,29 @@ partial class FrmPrincipal
         menuAcercaDe.Text = "Acerca de";
         menuAcercaDe.Click += menuAcercaDe_Click;
 
+        panelCuerpo.Dock = DockStyle.Fill;
+        panelCuerpo.Location = new Point(0, 28);
+        panelCuerpo.Name = "panelCuerpo";
+        panelCuerpo.Size = new Size(1000, 468);
+        panelCuerpo.TabIndex = 1;
+
         panelNavegacion.Dock = DockStyle.Left;
-        panelNavegacion.Location = new Point(0, 28);
+        panelNavegacion.Location = new Point(0, 0);
         panelNavegacion.Name = "panelNavegacion";
-        panelNavegacion.Size = new Size(230, 708);
-        panelNavegacion.TabIndex = 1;
+        panelNavegacion.Size = new Size(230, 468);
+        panelNavegacion.TabIndex = 0;
 
         panelContenido.Dock = DockStyle.Fill;
-        panelContenido.Location = new Point(230, 28);
+        panelContenido.Location = new Point(230, 0);
         panelContenido.Name = "panelContenido";
         panelContenido.Padding = new Padding(24);
-        panelContenido.Size = new Size(970, 708);
-        panelContenido.TabIndex = 2;
+        panelContenido.Size = new Size(770, 468);
+        panelContenido.TabIndex = 1;
 
+        panelCuerpo.Controls.Add(panelContenido);
+        panelCuerpo.Controls.Add(panelNavegacion);
+
+        estadoPrincipal.Dock = DockStyle.Bottom;
         estadoPrincipal.Items.AddRange(new ToolStripItem[]
         {
             lblAplicacion,
@@ -188,9 +200,9 @@ partial class FrmPrincipal
             lblEntorno,
             lblUsuario
         });
-        estadoPrincipal.Location = new Point(0, 736);
+        estadoPrincipal.Location = new Point(0, 496);
         estadoPrincipal.Name = "estadoPrincipal";
-        estadoPrincipal.Size = new Size(1200, 24);
+        estadoPrincipal.Size = new Size(1000, 24);
         estadoPrincipal.TabIndex = 3;
 
         lblAplicacion.Name = "lblAplicacion";
@@ -213,13 +225,12 @@ partial class FrmPrincipal
 
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(1200, 760);
-        Controls.Add(panelContenido);
-        Controls.Add(panelNavegacion);
+        ClientSize = new Size(1000, 500);
+        Controls.Add(panelCuerpo);
         Controls.Add(estadoPrincipal);
         Controls.Add(menuPrincipal);
         MainMenuStrip = menuPrincipal;
-        MinimumSize = new Size(1000, 650);
+        MinimumSize = new Size(900, 500);
         Name = "FrmPrincipal";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Inventario UCE";

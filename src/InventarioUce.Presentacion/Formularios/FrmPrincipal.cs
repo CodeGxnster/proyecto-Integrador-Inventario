@@ -217,6 +217,7 @@ public partial class FrmPrincipal : Form
         boton.FlatAppearance.MouseOverBackColor = TemaVisual.ColorTarjetaSecundaria;
         boton.FlatAppearance.MouseDownBackColor = TemaVisual.ColorBotonPrimario;
         boton.Click += alHacerClic;
+        TemaVisual.AplicarBordesRedondeados(boton);
 
         return boton;
     }
@@ -230,12 +231,11 @@ public partial class FrmPrincipal : Form
         {
             Dock = DockStyle.Fill,
             ColumnCount = 1,
-            RowCount = 4,
+            RowCount = 3,
             BackColor = TemaVisual.ColorFondo
         };
-        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 92F));
-        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 156F));
-        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 96F));
+        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 98F));
+        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 160F));
         layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
 
         layout.Controls.Add(CrearEncabezadoResumen(), 0, 0);
@@ -342,7 +342,7 @@ public partial class FrmPrincipal : Form
         var tarjetaProductos = TemaVisual.CrearTarjeta("Productos registrados", out _lblTotalProductos, out var detalleProductos);
         detalleProductos.Text = "En el catálogo";
 
-        var tarjetaStock = TemaVisual.CrearTarjeta("Productos con existencia baja", out _lblStockBajo, out var detalleStock);
+        var tarjetaStock = TemaVisual.CrearTarjeta("Existencia baja", out _lblStockBajo, out var detalleStock);
         detalleStock.Text = "Requieren reposición";
         _lblStockBajo.ForeColor = TemaVisual.ColorAdvertencia;
 
@@ -369,51 +369,68 @@ public partial class FrmPrincipal : Form
             RowCount = 2,
             BackColor = TemaVisual.ColorFondo
         };
-        contenedor.RowStyles.Add(new RowStyle(SizeType.Absolute, 26F));
+        contenedor.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
         contenedor.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
 
         var titulo = new Label
         {
             Text = "Accesos rápidos",
             Dock = DockStyle.Fill,
-            Font = TemaVisual.FuenteSubtitulo,
+            Font = TemaVisual.FuenteTitulo,
             ForeColor = TemaVisual.ColorTexto,
-            BackColor = Color.Transparent
+            BackColor = Color.Transparent,
+            TextAlign = ContentAlignment.MiddleLeft
         };
 
-        var acciones = new FlowLayoutPanel
+        var centrador = new TableLayoutPanel
         {
             Dock = DockStyle.Fill,
-            FlowDirection = FlowDirection.LeftToRight,
-            WrapContents = false,
+            ColumnCount = 3,
+            RowCount = 3,
             BackColor = TemaVisual.ColorFondo
         };
+        centrador.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+        centrador.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        centrador.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+        centrador.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+        centrador.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        centrador.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
 
-        var btnCategorias = TemaVisual.CrearBoton("Categorías", false, 160, 38);
-        btnCategorias.Margin = new Padding(0, 4, 10, 0);
-        btnCategorias.Click += (_, _) => AbrirFormulario<FrmCategorias>();
+        var acciones = new TableLayoutPanel
+        {
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            ColumnCount = 2,
+            RowCount = 2,
+            BackColor = TemaVisual.ColorFondo,
+            Anchor = AnchorStyles.None
+        };
 
-        var btnProductos = TemaVisual.CrearBoton("Productos", false, 160, 38);
-        btnProductos.Margin = new Padding(0, 4, 10, 0);
-        btnProductos.Click += (_, _) => AbrirFormulario<FrmProductos>();
+        var btnCategorias = CrearBotonAccesoRapido("Categorías", () => AbrirFormulario<FrmCategorias>());
+        var btnProductos = CrearBotonAccesoRapido("Productos", () => AbrirFormulario<FrmProductos>());
+        var btnClientes = CrearBotonAccesoRapido("Clientes", () => AbrirFormulario<FrmClientes>());
+        var btnPedidos = CrearBotonAccesoRapido("Pedidos", () => AbrirFormulario<FrmPedidos>());
 
-        var btnClientes = TemaVisual.CrearBoton("Clientes", false, 160, 38);
-        btnClientes.Margin = new Padding(0, 4, 10, 0);
-        btnClientes.Click += (_, _) => AbrirFormulario<FrmClientes>();
+        acciones.Controls.Add(btnCategorias, 0, 0);
+        acciones.Controls.Add(btnProductos, 1, 0);
+        acciones.Controls.Add(btnClientes, 0, 1);
+        acciones.Controls.Add(btnPedidos, 1, 1);
 
-        var btnPedidos = TemaVisual.CrearBoton("Pedidos", false, 160, 38);
-        btnPedidos.Margin = new Padding(0, 4, 10, 0);
-        btnPedidos.Click += (_, _) => AbrirFormulario<FrmPedidos>();
-
-        acciones.Controls.Add(btnCategorias);
-        acciones.Controls.Add(btnProductos);
-        acciones.Controls.Add(btnClientes);
-        acciones.Controls.Add(btnPedidos);
-
+        centrador.Controls.Add(acciones, 1, 1);
         contenedor.Controls.Add(titulo, 0, 0);
-        contenedor.Controls.Add(acciones, 0, 1);
+        contenedor.Controls.Add(centrador, 0, 1);
 
         return contenedor;
+    }
+
+    private Button CrearBotonAccesoRapido(string texto, Action accion)
+    {
+        var boton = TemaVisual.CrearBoton(texto, false, 200, 46);
+        boton.Font = new Font("Segoe UI", 11f, FontStyle.Bold);
+        boton.Margin = new Padding(3);
+        boton.Dock = DockStyle.Fill;
+        boton.Click += (_, _) => accion();
+        return boton;
     }
 
     private async Task CargarResumenAsync()
