@@ -1,7 +1,9 @@
 using InventarioUce.Comun.Configuracion;
 using InventarioUce.Comun.Conexion;
 using InventarioUce.Comun.Persistencia;
+using InventarioUce.Comun.Seguridad;
 using InventarioUce.LogicaNegocio.Extensiones;
+using InventarioUce.LogicaNegocio.Servicios;
 using InventarioUce.Presentacion.Formularios;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -79,6 +81,7 @@ internal static class Program
             servicios.Configure<OpcionesAplicacion>(
                 configuracion.GetSection(OpcionesAplicacion.Seccion));
             servicios.AgregarInventario(cadenaConexion);
+            servicios.AddTransient<FrmLogin>();
             servicios.AddTransient<FrmPrincipal>();
 
             using var proveedor = servicios.BuildServiceProvider();
@@ -132,7 +135,38 @@ internal static class Program
                 opciones.Version,
                 opciones.Entorno);
 
-            Application.Run(proveedor.GetRequiredService<FrmPrincipal>());
+            var sesionActual = proveedor.GetRequiredService<ISesionActual>();
+
+            while (true)
+            {
+                DialogResult resultadoLogin;
+
+                using (var alcanceLogin = proveedor.CreateScope())
+                {
+                    var login = alcanceLogin.ServiceProvider.GetRequiredService<FrmLogin>();
+                    resultadoLogin = login.ShowDialog();
+                }
+
+                if (resultadoLogin != DialogResult.OK || !sesionActual.EstaAutenticado)
+                {
+                    break;
+                }
+
+                using (var alcancePrincipal = proveedor.CreateScope())
+                {
+                    var principal = alcancePrincipal.ServiceProvider.GetRequiredService<FrmPrincipal>();
+                    Application.Run(principal);
+
+                    if (!principal.CierreSesionSolicitado)
+                    {
+                        break;
+                    }
+
+                    alcancePrincipal.ServiceProvider
+                        .GetRequiredService<IServicioAutenticacion>()
+                        .CerrarSesion();
+                }
+            }
 
             Log.Information("Finalizando la aplicación");
         }

@@ -8,6 +8,8 @@ partial class FrmPrincipal
 
     private MenuStrip menuPrincipal = null!;
     private ToolStripMenuItem menuArchivo = null!;
+    private ToolStripMenuItem menuCerrarSesion = null!;
+    private ToolStripSeparator menuSeparadorArchivo = null!;
     private ToolStripMenuItem menuSalir = null!;
     private ToolStripMenuItem menuAyuda = null!;
     private ToolStripMenuItem menuEstadoBaseDatos = null!;
@@ -17,6 +19,7 @@ partial class FrmPrincipal
     private ToolStripStatusLabel lblAplicacion = null!;
     private ToolStripStatusLabel lblVersion = null!;
     private ToolStripStatusLabel lblEntorno = null!;
+    private ToolStripStatusLabel lblUsuario = null!;
     private Panel panelContenido = null!;
     private Label lblTitulo = null!;
     private Label lblSubtitulo = null!;
@@ -37,6 +40,8 @@ partial class FrmPrincipal
 
         menuPrincipal = new MenuStrip();
         menuArchivo = new ToolStripMenuItem();
+        menuCerrarSesion = new ToolStripMenuItem();
+        menuSeparadorArchivo = new ToolStripSeparator();
         menuSalir = new ToolStripMenuItem();
         menuAyuda = new ToolStripMenuItem();
         menuEstadoBaseDatos = new ToolStripMenuItem();
@@ -46,6 +51,7 @@ partial class FrmPrincipal
         lblAplicacion = new ToolStripStatusLabel();
         lblVersion = new ToolStripStatusLabel();
         lblEntorno = new ToolStripStatusLabel();
+        lblUsuario = new ToolStripStatusLabel();
         panelContenido = new Panel();
         lblTitulo = new Label();
         lblSubtitulo = new Label();
@@ -67,11 +73,21 @@ partial class FrmPrincipal
 
         menuArchivo.DropDownItems.AddRange(new ToolStripItem[]
         {
+            menuCerrarSesion,
+            menuSeparadorArchivo,
             menuSalir
         });
         menuArchivo.Name = "menuArchivo";
         menuArchivo.Size = new Size(60, 20);
         menuArchivo.Text = "&Archivo";
+
+        menuCerrarSesion.Name = "menuCerrarSesion";
+        menuCerrarSesion.Size = new Size(150, 22);
+        menuCerrarSesion.Text = "Cerrar sesión";
+        menuCerrarSesion.Click += menuCerrarSesion_Click;
+
+        menuSeparadorArchivo.Name = "menuSeparadorArchivo";
+        menuSeparadorArchivo.Size = new Size(147, 6);
 
         menuSalir.Name = "menuSalir";
         menuSalir.ShortcutKeys = Keys.Alt | Keys.F4;
@@ -106,7 +122,8 @@ partial class FrmPrincipal
         {
             lblAplicacion,
             lblVersion,
-            lblEntorno
+            lblEntorno,
+            lblUsuario
         });
         estadoPrincipal.Location = new Point(0, 628);
         estadoPrincipal.Name = "estadoPrincipal";
@@ -124,6 +141,12 @@ partial class FrmPrincipal
         lblEntorno.Name = "lblEntorno";
         lblEntorno.Size = new Size(100, 17);
         lblEntorno.Text = "Entorno";
+
+        lblUsuario.Name = "lblUsuario";
+        lblUsuario.Size = new Size(100, 17);
+        lblUsuario.Spring = true;
+        lblUsuario.Text = "Usuario: sin sesión";
+        lblUsuario.TextAlign = ContentAlignment.MiddleRight;
 
         panelContenido.Controls.Add(lblTitulo);
         panelContenido.Controls.Add(lblSubtitulo);

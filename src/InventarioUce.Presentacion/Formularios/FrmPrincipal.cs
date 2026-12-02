@@ -1,5 +1,7 @@
 using InventarioUce.Comun.Configuracion;
 using InventarioUce.Comun.Conexion;
+using InventarioUce.Comun.Seguridad;
+using InventarioUce.LogicaNegocio.Servicios;
 using Microsoft.Extensions.Options;
 using Serilog;
 
@@ -13,17 +15,30 @@ public partial class FrmPrincipal : Form
 {
     private readonly OpcionesAplicacion _opciones;
     private readonly IComprobadorConexion _comprobadorConexion;
+    private readonly ISesionActual _sesionActual;
+    private readonly IServicioAutenticacion _servicioAutenticacion;
     private bool _salidaConfirmada;
 
     public FrmPrincipal(
         IOptions<OpcionesAplicacion> opciones,
-        IComprobadorConexion comprobadorConexion)
+        IComprobadorConexion comprobadorConexion,
+        ISesionActual sesionActual,
+        IServicioAutenticacion servicioAutenticacion)
     {
         _opciones = opciones.Value;
         _comprobadorConexion = comprobadorConexion;
+        _sesionActual = sesionActual;
+        _servicioAutenticacion = servicioAutenticacion;
         InitializeComponent();
         AplicarOpciones();
+        AplicarSesion();
     }
+
+    /// <summary>
+    /// Indica a Program que debe volver al formulario de acceso en lugar de
+    /// terminar la aplicación.
+    /// </summary>
+    public bool CierreSesionSolicitado { get; private set; }
 
     private void AplicarOpciones()
     {
@@ -35,16 +50,47 @@ public partial class FrmPrincipal : Form
         lblEntorno.Text = $"Entorno: {_opciones.Entorno}";
     }
 
+    private void AplicarSesion()
+    {
+        var usuario = _sesionActual.Usuario;
+        lblUsuario.Text = usuario is null
+            ? "Usuario: sin sesión"
+            : $"Usuario: {usuario.FullName} ({usuario.Role})";
+    }
+
     protected override void OnShown(EventArgs e)
     {
         base.OnShown(e);
-        Log.Information("Ventana principal iniciada");
+        Log.Information(
+            "Ventana principal iniciada para {Usuario} con rol {Rol}",
+            _sesionActual.Usuario?.Username ?? "(sin sesión)",
+            _sesionActual.Usuario?.Role ?? "(sin rol)");
     }
 
     protected override void OnFormClosed(FormClosedEventArgs e)
     {
         Log.Information("Ventana principal cerrada");
         base.OnFormClosed(e);
+    }
+
+    private void menuCerrarSesion_Click(object? sender, EventArgs e)
+    {
+        var respuesta = MessageBox.Show(
+            "¿Desea cerrar la sesión actual?",
+            "Cerrar sesión",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Question,
+            MessageBoxDefaultButton.Button2);
+
+        if (respuesta != DialogResult.Yes)
+        {
+            return;
+        }
+
+        _servicioAutenticacion.CerrarSesion();
+        CierreSesionSolicitado = true;
+        _salidaConfirmada = true;
+        Close();
     }
 
     private void menuSalir_Click(object? sender, EventArgs e)
